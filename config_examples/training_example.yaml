@@ -1,12 +1,12 @@
 data:
   dataset: PanNuke
-  dataset_path: /work/Pannuke/dataset
+  dataset_path: /home/math-618/汤睿鹏/NuLite/PanNuke_Processed
   num_nuclei_classes: 6
   num_tissue_classes: 19
   test_folds:
   - 2
   train_folds:
-  - 0
+  - 3
   val_folds:
   - 1
 dataset_config:
@@ -42,8 +42,8 @@ gpu: 0
 logging:
   group: NuLite-fastvit_t8
   level: Debug
-  log_comment: NuLite-fastvit_t8-Fold-0
-  log_dir: /work/test/NuLite/fastvit_t8/experiment0/fold0
+  log_comment: NuLite-fastvit_t8-Fold-3
+  log_dir: /home/math-618/汤睿鹏/NuLite/results/fastvit_t8/experiment1/fold3
   mode: online
   notes: NuLite
   project: Cell-Segmentation-Loss-Weights

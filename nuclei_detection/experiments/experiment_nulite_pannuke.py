@@ -93,6 +93,12 @@ class ExperimentNuLitePanNuke(BaseExperiment):
             pretrained_model=self.run_conf["model"].get("pretrained", None),
             backbone_type=self.run_conf["model"].get("backbone", "default"),
         )
+        
+        # Use DataParallel if multiple GPUs are available
+        if torch.cuda.device_count() > 1:
+            self.logger.info("Let's use " + str(torch.cuda.device_count()) + " GPUs!")
+            model = torch.nn.DataParallel(model)
+        
         model.to(device)
 
         # optimizer

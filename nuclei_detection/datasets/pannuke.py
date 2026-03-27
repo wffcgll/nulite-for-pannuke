@@ -71,7 +71,7 @@ class PanNukeDataset(CellDataset):
         self.stardist = stardist
         self.regression = regression
         for fold in folds:
-            image_path = self.dataset / f"fold{fold}" / "images"
+            image_path = self.dataset / f"Fold {fold}" / "images"
             fold_images = [
                 f for f in natsorted(image_path.glob("*.png")) if f.is_file()
             ]
@@ -79,7 +79,7 @@ class PanNukeDataset(CellDataset):
             # sanity_check: mask must exist for image
             for fold_image in fold_images:
                 mask_path = (
-                    self.dataset / f"fold{fold}" / "labels" / f"{fold_image.stem}.npy"
+                    self.dataset / f"Fold {fold}" / "labels" / f"{fold_image.stem}.npy"
                 )
                 if mask_path.is_file():
                     self.images.append(fold_image)
@@ -90,7 +90,7 @@ class PanNukeDataset(CellDataset):
                     logger.debug(
                         "Found image {fold_image}, but no corresponding annotation file!"
                     )
-            fold_types = pd.read_csv(self.dataset / f"fold{fold}" / "types.csv")
+            fold_types = pd.read_csv(self.dataset / f"Fold {fold}" / "types.csv")
             fold_type_dict = fold_types.set_index("img")["type"].to_dict()
             self.types = {
                 **self.types,
@@ -243,7 +243,7 @@ class PanNukeDataset(CellDataset):
         """
         df_placeholder = []
         for fold in self.folds:
-            csv_path = self.dataset / f"fold{fold}" / "cell_count.csv"
+            csv_path = self.dataset / f"Fold {fold}" / "cell_count.csv"
             cell_count = pd.read_csv(csv_path, index_col=0)
             df_placeholder.append(cell_count)
         self.cell_count = pd.concat(df_placeholder)

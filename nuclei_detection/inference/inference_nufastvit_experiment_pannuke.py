@@ -178,7 +178,15 @@ class InferenceNuLite:
         self.logger.info(
             f"Loading best model from {str(self.run_dir / 'checkpoints' / self.checkpoint_name)}"
         )
-        self.logger.info(model.load_state_dict(checkpoint["model_state_dict"]))
+        
+        # Remove 'module.' prefix from DataParallel state_dict if it exists
+        state_dict = checkpoint["model_state_dict"]
+        new_state_dict = {}
+        for k, v in state_dict.items():
+            name = k.replace("module.", "") if k.startswith("module.") else k
+            new_state_dict[name] = v
+            
+        self.logger.info(model.load_state_dict(new_state_dict))
         if checkpoint["arch"] == "CellFastViT" and self.reparameterize is True:
             model.eval()
             model.reparameterize_encoder()
